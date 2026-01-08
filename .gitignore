@@ -1,0 +1,32 @@
+# Build artifacts
+out/
+*.class
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Project specific ignored files
+*.mp4
+*.pptx
+*.ppt
+*.mov
+*.avi
+*.mkv
+
+# Generated reports and graphs (if they are re-generated)
+# performance_report.pdf
+# graph_*.png
+# results.csv
+# Uncomment above if they should be ignored. For now, I'll keep them as they might be part of the "repo" the user wants to keep, except the video/ppt.
+# The user specifically said "ppt and video are untracked and I do not want them pushed".
+# They didn't say to ignore the pdf reports.
+
+# Python
+__pycache__/
+*.py[cod]
