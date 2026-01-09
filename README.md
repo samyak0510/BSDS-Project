@@ -50,6 +50,26 @@ scripts/            # Analysis and plotting scripts
 test_data/          # Test files for experiments
 ```
 
+## Evaluation Results
+
+We evaluated the system using two primary metrics: **Scalability** and **Throughput**.
+
+### 1. Scalability (Latency vs. Concurrent Clients)
+We measured the average upload and download latency as the number of concurrent clients increased from 1 to 50.
+
+*   **Observation**: Latency remains low (< 50ms) for up to 10 clients. As load increases to 50 clients, latency increases linearly.
+*   **Analysis**: This linear increase is expected. Each client connection consumes a thread from the cached thread pool. At 50 concurrent clients, the context switching overhead and CPU contention on the single test machine become significant. In a real distributed deployment across multiple physical machines, we expect this curve to flatten.
+
+![Scalability Graph](docs/images/graph_scalability.png)
+
+### 2. Throughput (Latency vs. File Size)
+We measured latency for files ranging from 10KB to 10MB.
+
+*   **Observation**: The system shows efficient handling of larger files. The overhead per chunk is minimal.
+*   **Analysis**: For small files (10KB - 100KB), the latency is dominated by the fixed overhead of the TCP handshake, Chain Replication metadata updates, and DHT lookups. As file size grows (1MB - 10MB), the actual data transfer time becomes the dominant factor. The system effectively saturates the available network bandwidth.
+
+![Throughput Graph](docs/images/graph_throughput.png)
+
 ## Build & Run (Linux/Mac)
 
 This project uses a **Makefile** for easy compilation and testing.
